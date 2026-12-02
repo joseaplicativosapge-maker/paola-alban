@@ -508,13 +508,14 @@ p{line-height:1.6}
 .pev small{display:flex;align-items:center;gap:8px;font:700 12px var(--b);letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:10px;text-shadow:0 1px 8px #000}
 .pev small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px #e8b23044}
 .pev button{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;background:#111;color:#fff;box-shadow:0 18px 44px #000b,0 0 0 1px #ffffff26;isolation:isolate;text-align:left}
-.pev img,.pev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.pev button:hover img,.pev button:hover video{transform:scale(1.06)}
-.pev button::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0002 20%,#000c)}
-.pev b{position:absolute;left:16px;right:16px;bottom:14px;font:400 clamp(22px,2.2vw,32px)/.98 var(--d);text-transform:uppercase}
+.pev img,.pev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:opacity .35s ease}
+.pev video{z-index:1}
+.pev button:hover img,.pev button:hover video{transform:none}
+.pev button::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#0002 20%,#000c);pointer-events:none}
+.pev b{position:absolute;z-index:3;left:16px;right:16px;bottom:14px;font:400 clamp(22px,2.2vw,32px)/.98 var(--d);text-transform:uppercase}
 .pev b i{display:block;font:600 10.5px var(--b);letter-spacing:.2em;font-style:normal;color:var(--gold);margin-bottom:6px}
-.pev .pl{display:none;position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#fffffff0;color:#000;place-items:center}
-.pev .pl svg{width:16px;height:16px;margin-left:2px}
+.pev .pl{display:none;position:absolute;z-index:4;top:50%;left:50%;width:52px;height:52px;transform:translate(-50%,-50%);border-radius:50%;background:#fffffff0;color:#000;place-items:center;box-shadow:0 6px 20px #0008}
+.pev .pl svg{width:18px;height:18px;margin-left:3px}
 .pev.has-video .pl{display:grid}
 @media (max-width:900px){.pev{position:relative;right:auto;bottom:auto;width:min(92%,420px);margin:18px auto 0}}
 #pdlg{max-width:min(920px,94vw);width:100%;padding:18px}
@@ -522,15 +523,24 @@ p{line-height:1.6}
 
 /* ===== Segmento con video de fondo (estilo tonyrobbins.com) ===== */
 .vseg{position:relative;min-height:clamp(440px,82dvh,760px);display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;padding:clamp(56px,8vw,110px) clamp(16px,4vw,56px);border-bottom:1px solid #e8b23026;background:#050505}
-.vseg>img,.vseg>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.vseg::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#0005,#000a),linear-gradient(180deg,#0006,#0000 30%,#0008)}
+.vseg>img,.vseg>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:cta-drift 18s ease-in-out infinite alternate}
+@keyframes cta-drift{from{transform:scale(1.04) translate3d(-.7%,-.4%,0)}to{transform:scale(1.12) translate3d(.7%,.5%,0)}}
+.vseg::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 50%,#0008,#000d),linear-gradient(180deg,#000b,#0005 30%,#000c)}
 .vseg h2{font:700 clamp(34px,5.6vw,88px)/1.02 var(--b);letter-spacing:-.035em;text-shadow:0 4px 40px #000a}
 .vseg p{max-width:34em;margin:clamp(14px,2vw,26px) auto clamp(22px,3vw,38px);font-size:clamp(16px,1.6vw,22px);font-weight:500;line-height:1.45;text-shadow:0 2px 20px #000c}
 .vseg .btn{background:#fff;background-size:auto;color:#000;border:0;border-radius:99px;font:700 16px var(--b);letter-spacing:0;text-transform:none;text-shadow:none;box-shadow:none;padding:1.05em 2.4em}
 .vseg .btn::after{display:none}
 .vseg .btn{text-decoration:none;display:inline-block}
 .vseg .btn:hover{background:var(--gold);transform:none;filter:none}
-.pev iframe.pyt{position:absolute;top:0;left:-7%;width:114%;height:100%;border:0;z-index:-2;pointer-events:none;opacity:0;transition:opacity .8s}
+.vseg .cta-kicker{display:block;margin-bottom:14px;color:var(--gold);font:700 clamp(11px,1vw,14px) var(--b);letter-spacing:.2em;text-transform:uppercase}
+.vseg .cta-copy{margin-bottom:22px}
+.vcount{display:grid;grid-template-columns:repeat(4,minmax(76px,126px));justify-content:center;gap:clamp(9px,1.7vw,20px);margin:0 auto clamp(18px,2.7vw,30px)}
+.vcount div{padding:13px 9px 11px;border:1px solid #e8b230a8;border-radius:8px;background:#070707b8;box-shadow:inset 0 1px 0 #ffffff1c,0 10px 28px #0007}
+.vcount strong{display:block;font:400 clamp(48px,5.7vw,82px)/.88 var(--d);color:#fff;text-shadow:0 4px 22px #000}.vcount span{display:block;margin-top:9px;font:700 9px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.vavailability{display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;padding:9px 14px;border:1px solid #ffffff38;border-radius:99px;background:#0009;font:600 12px var(--b);letter-spacing:.04em}.vavailability i{width:8px;height:8px;border-radius:50%;background:#72dc73;box-shadow:0 0 0 4px #72dc7333}.vavailability small{opacity:.65;font-size:10px}
+@media(max-width:520px){.vcount{grid-template-columns:repeat(4,minmax(58px,1fr));gap:7px}.vcount div{padding:11px 5px 9px}.vcount strong{font-size:38px}.vavailability{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.vseg>img,.vseg>video{animation:none}}
+.pev iframe.pyt{position:absolute;top:0;left:-7%;width:114%;height:100%;border:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .35s ease}
 
 /* ===== Home ===== */
 .vhero{min-height:100dvh;padding:calc(var(--hdr) + 48px) clamp(16px,4vw,56px) clamp(140px,22dvh,220px)}
@@ -540,8 +550,21 @@ p{line-height:1.6}
 .hero .ttl .kw li{display:flex;align-items:center;gap:10px}
 .hero .ttl .kw li+li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
 @media (max-width:900px){.hero .ttl .kw{justify-content:center}}
-.hero .banner .pev{left:auto;right:clamp(16px,3vw,48px);bottom:clamp(18px,4.5dvh,48px);width:clamp(230px,20vw,310px)}
-@media (max-width:900px){.hero .banner .pev{position:relative;left:auto;right:auto;bottom:auto;width:min(92%,420px);margin:0 auto 22px}}
+.hero .banner .pev{position:fixed;z-index:30;left:auto;right:clamp(16px,3vw,42px);bottom:clamp(16px,3vw,34px);width:clamp(310px,26vw,410px)}
+.hero .banner .pev.is-closed{display:none}
+.pev .pev-close{position:absolute;z-index:5;top:29px;right:10px;width:30px;height:30px;aspect-ratio:auto;padding:0;border:1px solid #ffffff88;border-radius:50%;background:#090909e6;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 12px #0008;transition:background .2s,border-color .2s,color .2s}
+.pev-close svg{width:13px;height:13px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.pev-close:hover{background:var(--gold);border-color:var(--gold);color:#000}
+@media (max-width:900px){.hero .banner .pev{position:fixed;left:16px;right:16px;bottom:16px;width:auto;margin:0}.pev-close{top:29px;right:9px}}
+
+/* Video de apertura: negro → video en 3 s, velo oscuro sutil y regreso a la fotografía. */
+.hero-video{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:transparent;opacity:1;transition:opacity 1.35s ease}
+.hero-video.is-playing{background:#000}.hero-video.is-finished{opacity:0}
+.hero-video::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38);pointer-events:none}
+.hero-video iframe,.hero-video video{position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100%;min-height:56.25vw;transform:translate(-50%,-50%);border:0;opacity:0;transition:opacity 3s ease}
+.hero-video video{object-fit:cover}.hero-video.is-playing iframe,.hero-video.is-playing video{opacity:1}
+.hero .banner>.bg{z-index:0}.hero .banner::before,.hero .banner::after{z-index:2}.hero .banner>.ttl,.hero .banner>.pev{z-index:3}
+
 
 /* ===== Sobre Paola (fondo blanco, composición escalonada) ===== */
 .abt{background:#fff;color:#000;padding:clamp(56px,8vw,120px) clamp(16px,4vw,56px)}
@@ -601,8 +624,10 @@ p{line-height:1.6}
 .pil ul{list-style:none}
 .pil li{font:600 clamp(40px,6.4vw,100px)/1.03 var(--b);letter-spacing:-.045em;transition:color .25s,transform .25s}
 .pil li:hover{color:#8f6f1f;transform:translateX(8px)}
-.pil .im{position:relative;min-height:380px}
-.pil .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 20%}
+.pil .im{position:relative;min-height:380px;overflow:hidden}
+.pil .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% 20%;transform:translate3d(0,var(--pil-parallax,0px),0) scale(1.28);will-change:transform,object-position;transition:transform .08s linear;animation:pil-kenburns 12s ease-in-out infinite alternate}
+@keyframes pil-kenburns{from{object-position:74% 14%}to{object-position:88% 27%}}
+@media(prefers-reduced-motion:reduce){.pil .im img{animation:none}}
 @media (max-width:900px){.pil{grid-template-columns:minmax(0,1fr)}.pil .tx{min-width:0}.pil li{font-size:clamp(36px,11vw,64px)}.pil .im{min-height:0;aspect-ratio:4/3}}
 
 /* ===== Entrenamiento (fondo negro, composición escalonada) ===== */
@@ -739,7 +764,7 @@ try{var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!r&&!sessionS
       <p>Cada gran inversionista empezó con una sola decisión. Toma la tuya.</p>
       <p class="hsub">No necesitas ser millonario para empezar: necesitas un plan, la mentalidad correcta y a alguien que ya recorrió el camino. En esta masterclass aprenderás, paso a paso, a identificar oportunidades inmobiliarias y convertirlas en ingresos reales.</p>
       <ul class="kw"><li>Mentalidad</li><li>Educación</li><li>Libertad</li></ul></div>
-    <div class="pev" id="pev"><small>Próximo evento</small><button type="button" id="pevb" aria-label="Próximo evento: Invierte, Transforma y Gana"><img src="assets/escena-propiedad.jpg" alt=""><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg></span><b><i>Paola Albán</i>Invierte, Transforma y Gana</b></button></div>
+    <div class="pev" id="pev"><small>Próximo evento</small><button class="pev-close" id="pevc" type="button" aria-label="Cerrar próximo evento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14"/></svg></button><button type="button" id="pevb" aria-label="Próximo evento: Invierte, Transforma y Gana"><img src="assets/escena-propiedad.jpg" alt=""><span class="pl" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z" fill="currentColor"/></svg></span><b><i>Paola Albán</i>Invierte, Transforma y Gana</b></button></div>
   </div>
 </div></section>
 <section class="promo" aria-label="Eventos">
@@ -749,7 +774,7 @@ try{var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!r&&!sessionS
 
 <section class="vseg" id="vseg" aria-label="Domina cada paso de tu inversión">
   <img src="assets/escena-ciudad.jpg" alt="" loading="lazy">
-  <div><h2>Domina cada paso de tu inversión</h2><p>Reduce la brecha entre dónde estás y dónde quieres estar con el método de Paola Albán.</p><a class="btn" href="masterclass.html#precios">Empieza ahora</a></div>
+  <div><span class="cta-kicker">Masterclass en vivo · 31 de diciembre</span><h2>Domina cada paso de tu inversión</h2><p class="cta-copy">Da el siguiente paso y reserva tu lugar para aprender el método de Paola en directo.</p><div class="vcount" id="vcount" role="timer" aria-label="Tiempo restante para el cierre de inscripciones"><div><strong data-unit="days">00</strong><span>Días</span></div><div><strong data-unit="hours">00</strong><span>Horas</span></div><div><strong data-unit="minutes">00</strong><span>Minutos</span></div><div><strong data-unit="seconds">00</strong><span>Segundos</span></div></div><p class="vavailability"><i aria-hidden="true"></i><span><b id="vseats">--</b> cupos demo restantes <small>(50–100)</small></span></p><br><a class="btn" href="masterclass.html#precios">Reservar mi lugar</a></div>
 </section>
 
 <section class="abt" aria-label="Sobre Paola"><div class="wrap">
@@ -822,7 +847,9 @@ try{var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!r&&!sessionS
 <dialog id="pdlg"><div id="pdbody"></div><button class="btn" style="font-size:18px" onclick="pdlg.close()">Cerrar</button></dialog>
 <script>
 /* ===== Configuración ===== */
-const PROXIMO_VIDEO_URL = "https://www.youtube.com/watch?v=lp-EO5I60KA";   // video del "Próximo evento": .mp4, enlace de YouTube o de Vimeo. Vacío = el recuadro lleva a la masterclass
+const HERO_VIDEO_FORZAR = true;   // true = el video del hero se reproduce aunque el sistema tenga "reducir movimiento" (Escritorio Remoto, Windows sin animaciones, etc.)
+const HERO_VIDEO_URL = "assets/videoplayback.mp4"; // video de fondo local: se muestra sin audio durante 10 segundos
+const PROXIMO_VIDEO_URL = "assets/videoplayback.mp4";   // video demo local del "Próximo evento"
 const ENTRENAMIENTO_VIDEO_URL = "";   // video de la sección Entrenamiento: .mp4, YouTube o Vimeo. Vacío = usa el mismo del "Próximo evento"
 const SEGMENTO_VIDEO_URL = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4";   // video de fondo del banner de inicio (.mp4). Vacío = solo imagen
 /* ======================== */
@@ -851,21 +878,38 @@ if(!m.length){r.innerHTML='<li class="no">Sin resultados</li>';return}
 m.forEach(x=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';bt.textContent=x.l;bt.onclick=()=>{open(false);x.e.scrollIntoView({behavior:'smooth',block:'start'})};li.appendChild(bt);r.appendChild(li)})};
 q.addEventListener('input',render);q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=r.querySelector('button');if(f)f.click()}});
 })();</script>
-<script>(()=>{const U=typeof PROXIMO_VIDEO_URL==='string'?PROXIMO_VIDEO_URL.trim():'',box=document.getElementById('pev'),btn=document.getElementById('pevb');if(!box)return;
+<script>(()=>{const banner=document.querySelector('.hero .banner'),U=typeof HERO_VIDEO_URL==='string'?HERO_VIDEO_URL.trim():'';const noMov=reduce&&!(typeof HERO_VIDEO_FORZAR!=='undefined'&&HERO_VIDEO_FORZAR);if(!banner||!U||noMov)return;
+ const yt=U.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/),vm=U.match(/vimeo\.com\/(?:video\/)?(\d+)/),mp4=/\.(mp4|webm|ogg)(\?.*)?$/i.test(U);if(!yt&&!vm&&!mp4)return;
+ const wrap=document.createElement('div'),f=document.createElement(mp4?'video':'iframe');
+ wrap.className='hero-video';
+ if(mp4){f.muted=true;f.defaultMuted=true;f.volume=0;f.autoplay=true;f.loop=false;f.playsInline=true;f.preload='auto';['muted','autoplay','playsinline','webkit-playsinline','x5-playsinline','disablepictureinpicture','disableremoteplayback'].forEach(a=>f.setAttribute(a,''));f.removeAttribute('controls');f.src=U}
+ else{f.src=yt?'https://www.youtube-nocookie.com/embed/'+yt[1]+'?autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&loop=0':'https://player.vimeo.com/video/'+vm[1]+'?background=1&autoplay=1&muted=1&loop=0&autopause=0&dnt=1&title=0&byline=0&portrait=0';f.allow='autoplay; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;f.title=''}
+ f.setAttribute('aria-hidden','true');wrap.appendChild(f);banner.insertBefore(wrap,banner.firstChild);
+ let ended=false,started=false;const finish=()=>{if(ended)return;ended=true;wrap.classList.add('is-finished');setTimeout(()=>wrap.remove(),1450)};const start=()=>{if(started)return;started=true;wrap.classList.add('is-playing');setTimeout(finish,10000)};
+ f.addEventListener(mp4?'playing':'load',start);
+ if(mp4){const tryPlay=()=>{if(started||ended)return;f.muted=true;const p=f.play();if(p&&p.catch)p.catch(e=>console.warn('[hero-video] play() bloqueado:',e&&e.name,e&&e.message))};
+  ['loadedmetadata','loadeddata','canplay','canplaythrough'].forEach(ev=>f.addEventListener(ev,tryPlay));
+  /* Safari/iOS (modo bajo consumo), Firefox y Chrome con política estricta: reintenta al primer gesto o al volver a la pestaña */
+  const gest=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'],off=()=>{gest.forEach(g=>removeEventListener(g,onG,true));document.removeEventListener('visibilitychange',onV)},onG=()=>{tryPlay();if(started)off()},onV=()=>{if(!document.hidden)tryPlay()};
+  gest.forEach(g=>addEventListener(g,onG,{capture:true,passive:true}));document.addEventListener('visibilitychange',onV);
+  f.addEventListener('playing',off);let retried=false;f.addEventListener('error',()=>{const c=f.error;console.warn('[hero-video] error de carga',c&&c.code,c&&c.message,f.currentSrc);if(!retried&&/^assets\//.test(U)){retried=true;f.src=U.replace(/^assets\//,'');tryPlay();return}off();finish()});f.addEventListener('playing',()=>console.info('[hero-video] reproduciendo'));console.info('[hero-video] iniciado · reducir movimiento del sistema:',reduce,'· forzado:',!noMov);
+  tryPlay();[250,800,1800,3500].forEach(t=>setTimeout(tryPlay,t));}
+ setTimeout(finish,13000); // respaldo si el medio no inicia
+})();</script>
+<script>(()=>{const U=typeof PROXIMO_VIDEO_URL==='string'?PROXIMO_VIDEO_URL.trim():'',box=document.getElementById('pev'),btn=document.getElementById('pevb'),close=document.getElementById('pevc');if(!box)return;
+if(close)close.onclick=e=>{e.stopPropagation();box.classList.add('is-closed')};
 const yt=U.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/),vm=U.match(/vimeo\.com\/(?:video\/)?(\d+)/),mp4=/\.(mp4|webm|ogg)(\?.*)?$/i.test(U);
 if(!U){btn.onclick=()=>{location.href='masterclass.html#precios'};return}
 box.classList.add('has-video');
 if(yt){const im=btn.querySelector('img'),fb=im.src;im.onerror=()=>{im.onerror=null;im.src=fb};im.src='https://i.ytimg.com/vi/'+yt[1]+'/hqdefault.jpg';
- if(!reduce){const f=document.createElement('iframe'),web=/^https?:$/.test(location.protocol);
- f.src='https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+yt[1]+'&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1'+(web?'&origin='+encodeURIComponent(location.origin):'');
- f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.className='pyt';
- let bad=false,tm;const show=()=>{if(!bad)f.style.opacity=1};
- f.onload=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(_){}tm=setTimeout(show,2500)};
- addEventListener('message',e=>{if(e.source!==f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(_){return}
-  if(d.event==='onError'){bad=true;clearTimeout(tm);f.remove();console.warn('YouTube no permite el autoplay aquí (error '+d.info+'). Abre el sitio desde http://localhost o un servidor, no como archivo.')}
-  else if((d.event==='onStateChange'&&d.info===1)||(d.event==='infoDelivery'&&d.info&&d.info.playerState===1)){clearTimeout(tm);show()}});
- btn.prepend(f)}}
-if(mp4&&!reduce){const v=document.createElement('video');v.src=U;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('aria-hidden','true');btn.prepend(v);v.play().catch(()=>{})}
+ if(!reduce){const f=document.createElement('iframe'),web=/^https?:$/.test(location.protocol),src='https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+yt[1]+'&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1'+(web?'&origin='+encodeURIComponent(location.origin):'');
+ f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.className='pyt';btn.prepend(f);
+ const send=command=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[] }),'*')}catch(_){}};
+ const start=()=>{f.style.opacity=1;if(!f.src)f.src=src;else send('playVideo')},stop=()=>{f.style.opacity=0;send('pauseVideo')};
+ btn.addEventListener('mouseenter',start);btn.addEventListener('mouseleave',stop);btn.addEventListener('focusin',start);btn.addEventListener('focusout',stop)}}
+if(mp4&&!reduce){const v=document.createElement('video');v.src=U;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.style.opacity=0;v.setAttribute('aria-hidden','true');btn.prepend(v);
+ const start=()=>{v.style.opacity=1;v.play().catch(()=>{})},stop=()=>{v.pause();v.currentTime=0;v.style.opacity=0};
+ btn.addEventListener('mouseenter',start);btn.addEventListener('mouseleave',stop);btn.addEventListener('focusin',start);btn.addEventListener('focusout',stop)}
 btn.onclick=()=>{let h;if(yt)h='<iframe src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Próximo evento"></iframe>';
 else if(vm)h='<iframe src="https://player.vimeo.com/video/'+vm[1]+'?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Próximo evento"></iframe>';
 else h='<video controls autoplay playsinline src="'+U+'"></video>';
@@ -877,6 +921,10 @@ pdlg.addEventListener('click',e=>{if(e.target===pdlg)pdlg.close()});
 const v=document.createElement('video');v.src=SEGMENTO_VIDEO_URL.trim();v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-hidden','true');
 v.addEventListener('playing',()=>v.style.opacity=1);v.style.opacity=0;v.style.transition='opacity .8s';sg.insertBefore(v,sg.firstChild.nextSibling);
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.1}).observe(sg)})();</script>
+<script>(()=>{const root=document.getElementById('vcount'),seats=document.getElementById('vseats');if(!root||!seats)return;const end=new Date('2026-12-31T23:59:59-05:00').getTime(),pad=n=>String(n).padStart(2,'0');
+ const update=()=>{let left=Math.max(0,end-Date.now()),s=Math.floor(left/1000),d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;root.querySelector('[data-unit="days"]').textContent=pad(d);root.querySelector('[data-unit="hours"]').textContent=pad(h);root.querySelector('[data-unit="minutes"]').textContent=pad(m);root.querySelector('[data-unit="seconds"]').textContent=pad(s);if(!left)clearInterval(timer)};update();const timer=setInterval(update,1000);
+ const key='paola-demo-seats-v1';let value;try{value=Number(sessionStorage.getItem(key));if(value<50||value>100){value=50+Math.floor(Math.random()*51);sessionStorage.setItem(key,String(value))}}catch(_){value=50+Math.floor(Math.random()*51)}seats.textContent=value;
+})();</script>
 <script>(()=>{const q=document.getElementById('tq'),bs=[...document.querySelectorAll('#tav button')],im=[...document.querySelectorAll('#tsl .bgs img')],v=document.getElementById('vth'),pb=document.getElementById('pevb');
 if(v&&pb)v.onclick=()=>pb.click();
 if(!q||!bs.length)return;
@@ -885,6 +933,10 @@ let i=0,t;const go=n=>{i=(n+bs.length)%bs.length;q.classList.add('out');setTimeo
 const run=()=>{clearInterval(t);if(!reduce)t=setInterval(()=>go(i+1),7000)};
 bs.forEach((b,k)=>b.onclick=()=>{go(k);run()});run();
 const sec=document.getElementById('tsl');sec.addEventListener('mouseenter',()=>clearInterval(t));sec.addEventListener('mouseleave',run)})();</script>
+<script>(()=>{const section=document.querySelector('.pil'),image=section&&section.querySelector('.im img');if(!section||!image)return;let ticking=false;
+ const update=()=>{ticking=false;const r=section.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const shift=Math.max(-1,Math.min(1,(innerHeight/2-(r.top+r.height/2))/innerHeight))*96;image.style.setProperty('--pil-parallax',shift.toFixed(2)+'px')};
+ const request=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};addEventListener('scroll',request,{passive:true});addEventListener('resize',request);request();
+})();</script>
 <script>(()=>{const b=document.getElementById('vm2');if(!b)return;
 const U=(typeof ENTRENAMIENTO_VIDEO_URL==='string'&&ENTRENAMIENTO_VIDEO_URL.trim())||(typeof PROXIMO_VIDEO_URL==='string'?PROXIMO_VIDEO_URL.trim():'');
 if(!U){b.onclick=()=>{location.href='masterclass.html#precios'};return}

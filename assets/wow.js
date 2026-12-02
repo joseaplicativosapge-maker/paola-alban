@@ -1,7 +1,7 @@
 /* ===== EFECTOS "FACTOR WOW" — Paola Albán ===== */
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(reduce){const hv=document.querySelector('.hero video');if(hv){hv.removeAttribute('autoplay');hv.pause()}return}
+  if(reduce){return}
   const fine=matchMedia('(pointer:fine)').matches;
   const $=(s,r=document)=>[...r.querySelectorAll(s)];
   document.documentElement.classList.add('wow');
