@@ -561,7 +561,7 @@ p{line-height:1.6}
 .hero-video{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:transparent;opacity:1;transition:opacity 1.35s ease}
 .hero-video.is-playing{background:#000}.hero-video.is-finished{opacity:0}
 .hero-video::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38);pointer-events:none}
-.hero-video iframe,.hero-video video{position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100%;min-height:56.25vw;transform:translate(-50%,-50%);border:0;opacity:0;transition:opacity 3s ease}
+.hero-video iframe,.hero-video video{position:absolute;top:50%;left:50%;width:177.78vh;height:100vh;min-width:100%;min-height:56.25vw;transform:translate(-50%,-50%);border:0;opacity:0;transition:opacity 1.2s ease}
 .hero-video video{object-fit:cover}.hero-video.is-playing iframe,.hero-video.is-playing video{opacity:1}
 .hero .banner>.bg{z-index:0}.hero .banner::before,.hero .banner::after{z-index:2}.hero .banner>.ttl,.hero .banner>.pev{z-index:3}
 
@@ -848,7 +848,8 @@ try{var r=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!r&&!sessionS
 <script>
 /* ===== Configuración ===== */
 const HERO_VIDEO_FORZAR = true;   // true = el video del hero se reproduce aunque el sistema tenga "reducir movimiento" (Escritorio Remoto, Windows sin animaciones, etc.)
-const HERO_VIDEO_URL = "assets/videoplayback.mp4"; // video de fondo local: se muestra sin audio durante 10 segundos
+const HERO_VIDEO_URL = "assets/hero-clip.mp4"; // video de fondo local: se muestra sin audio durante 10 segundos
+const PROXIMO_PREVIEW_URL = "assets/hero-clip.mp4";   // clip corto y liviano que se reproduce solo dentro del cuadro
 const PROXIMO_VIDEO_URL = "assets/videoplayback.mp4";   // video demo local del "Próximo evento"
 const ENTRENAMIENTO_VIDEO_URL = "";   // video de la sección Entrenamiento: .mp4, YouTube o Vimeo. Vacío = usa el mismo del "Próximo evento"
 const SEGMENTO_VIDEO_URL = "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4";   // video de fondo del banner de inicio (.mp4). Vacío = solo imagen
@@ -882,19 +883,29 @@ q.addEventListener('input',render);q.addEventListener('keydown',e=>{if(e.key==='
  const yt=U.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/),vm=U.match(/vimeo\.com\/(?:video\/)?(\d+)/),mp4=/\.(mp4|webm|ogg)(\?.*)?$/i.test(U);if(!yt&&!vm&&!mp4)return;
  const wrap=document.createElement('div'),f=document.createElement(mp4?'video':'iframe');
  wrap.className='hero-video';
- if(mp4){f.muted=true;f.defaultMuted=true;f.volume=0;f.autoplay=true;f.loop=false;f.playsInline=true;f.preload='auto';['muted','autoplay','playsinline','webkit-playsinline','x5-playsinline','disablepictureinpicture','disableremoteplayback'].forEach(a=>f.setAttribute(a,''));f.removeAttribute('controls');f.src=U}
+ if(mp4){f.muted=true;f.defaultMuted=true;f.volume=0;f.autoplay=true;f.loop=true;f.playsInline=true;f.preload='auto';['muted','autoplay','loop','playsinline','webkit-playsinline','x5-playsinline','disablepictureinpicture','disableremoteplayback'].forEach(a=>f.setAttribute(a,''));f.removeAttribute('controls');f.src=U}
  else{f.src=yt?'https://www.youtube-nocookie.com/embed/'+yt[1]+'?autoplay=1&mute=1&controls=0&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&loop=0':'https://player.vimeo.com/video/'+vm[1]+'?background=1&autoplay=1&muted=1&loop=0&autopause=0&dnt=1&title=0&byline=0&portrait=0';f.allow='autoplay; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;f.title=''}
  f.setAttribute('aria-hidden','true');wrap.appendChild(f);banner.insertBefore(wrap,banner.firstChild);
- let ended=false,started=false;const finish=()=>{if(ended)return;ended=true;wrap.classList.add('is-finished');setTimeout(()=>wrap.remove(),1450)};const start=()=>{if(started)return;started=true;wrap.classList.add('is-playing');setTimeout(finish,10000)};
+ let ended=false,playing=false,ready=false,shown=false;const finish=()=>{if(ended)return;ended=true;wrap.classList.add('is-finished');setTimeout(()=>wrap.remove(),1450)};
+ /* los 10 s empiezan cuando el video ya suena Y la página ya es visible (sin loader, sin intro, pestaña activa) */
+ const show=()=>{if(shown||!playing||!ready||ended)return;shown=true;
+  if(mp4){try{f.currentTime=0}catch(_){}
+   /* un video que ya terminó o que Chrome pausó mientras estaba tapado NO se reanuda solo: se fuerza play() y se vigila */
+   const pl=()=>{if(ended)return;f.muted=true;const r=f.play();if(r&&r.catch)r.catch(e=>console.warn('[hero-video] reanudar:',e&&e.name))};pl();
+   const wd=setInterval(()=>{if(ended){clearInterval(wd);return}if(f.paused||f.ended)pl()},250);f.addEventListener('pause',()=>{if(!ended&&!document.hidden)pl()})}
+  wrap.classList.add('is-playing');setTimeout(finish,10000);console.info('[hero-video] visible durante 10 s')};
+ const start=()=>{playing=true;show()};
+ const isReady=()=>{const L=document.getElementById('loader');return !document.hidden&&((!L||L.classList.contains('hide'))&&!document.documentElement.classList.contains('wow-hold')&&!document.querySelector('.wow-intro')||performance.now()>20000)};
+ const poll=setInterval(()=>{if(!isReady())return;clearInterval(poll);ready=true;show();setTimeout(()=>{if(!shown)finish()},12000)},120);
  f.addEventListener(mp4?'playing':'load',start);
- if(mp4){const tryPlay=()=>{if(started||ended)return;f.muted=true;const p=f.play();if(p&&p.catch)p.catch(e=>console.warn('[hero-video] play() bloqueado:',e&&e.name,e&&e.message))};
+ if(mp4){const tryPlay=()=>{if(playing||ended)return;f.muted=true;const p=f.play();if(p&&p.catch)p.catch(e=>console.warn('[hero-video] play() bloqueado:',e&&e.name,e&&e.message))};
   ['loadedmetadata','loadeddata','canplay','canplaythrough'].forEach(ev=>f.addEventListener(ev,tryPlay));
   /* Safari/iOS (modo bajo consumo), Firefox y Chrome con política estricta: reintenta al primer gesto o al volver a la pestaña */
-  const gest=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'],off=()=>{gest.forEach(g=>removeEventListener(g,onG,true));document.removeEventListener('visibilitychange',onV)},onG=()=>{tryPlay();if(started)off()},onV=()=>{if(!document.hidden)tryPlay()};
+  const gest=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll'],off=()=>{gest.forEach(g=>removeEventListener(g,onG,true));document.removeEventListener('visibilitychange',onV)},onG=()=>{tryPlay();if(playing)off()},onV=()=>{if(!document.hidden)tryPlay()};
   gest.forEach(g=>addEventListener(g,onG,{capture:true,passive:true}));document.addEventListener('visibilitychange',onV);
   f.addEventListener('playing',off);let retried=false;f.addEventListener('error',()=>{const c=f.error;console.warn('[hero-video] error de carga',c&&c.code,c&&c.message,f.currentSrc);if(!retried&&/^assets\//.test(U)){retried=true;f.src=U.replace(/^assets\//,'');tryPlay();return}off();finish()});f.addEventListener('playing',()=>console.info('[hero-video] reproduciendo'));console.info('[hero-video] iniciado · reducir movimiento del sistema:',reduce,'· forzado:',!noMov);
   tryPlay();[250,800,1800,3500].forEach(t=>setTimeout(tryPlay,t));}
- setTimeout(finish,13000); // respaldo si el medio no inicia
+ setTimeout(finish,30000); // respaldo final
 })();</script>
 <script>(()=>{const U=typeof PROXIMO_VIDEO_URL==='string'?PROXIMO_VIDEO_URL.trim():'',box=document.getElementById('pev'),btn=document.getElementById('pevb'),close=document.getElementById('pevc');if(!box)return;
 if(close)close.onclick=e=>{e.stopPropagation();box.classList.add('is-closed')};
@@ -902,14 +913,14 @@ const yt=U.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([
 if(!U){btn.onclick=()=>{location.href='masterclass.html#precios'};return}
 box.classList.add('has-video');
 if(yt){const im=btn.querySelector('img'),fb=im.src;im.onerror=()=>{im.onerror=null;im.src=fb};im.src='https://i.ytimg.com/vi/'+yt[1]+'/hqdefault.jpg';
- if(!reduce){const f=document.createElement('iframe'),web=/^https?:$/.test(location.protocol),src='https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+yt[1]+'&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1'+(web?'&origin='+encodeURIComponent(location.origin):'');
+ if(!reduce||HERO_VIDEO_FORZAR){const f=document.createElement('iframe'),web=/^https?:$/.test(location.protocol),src='https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+yt[1]+'&playsinline=1&modestbranding=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1'+(web?'&origin='+encodeURIComponent(location.origin):'');
  f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.tabIndex=-1;f.title='';f.setAttribute('aria-hidden','true');f.className='pyt';btn.prepend(f);
- const send=command=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:command,args:[] }),'*')}catch(_){}};
- const start=()=>{f.style.opacity=1;if(!f.src)f.src=src;else send('playVideo')},stop=()=>{f.style.opacity=0;send('pauseVideo')};
- btn.addEventListener('mouseenter',start);btn.addEventListener('mouseleave',stop);btn.addEventListener('focusin',start);btn.addEventListener('focusout',stop)}}
-if(mp4&&!reduce){const v=document.createElement('video');v.src=U;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.style.opacity=0;v.setAttribute('aria-hidden','true');btn.prepend(v);
- const start=()=>{v.style.opacity=1;v.play().catch(()=>{})},stop=()=>{v.pause();v.currentTime=0;v.style.opacity=0};
- btn.addEventListener('mouseenter',start);btn.addEventListener('mouseleave',stop);btn.addEventListener('focusin',start);btn.addEventListener('focusout',stop)}
+ f.addEventListener('load',()=>setTimeout(()=>{f.style.opacity=1},700));f.src=src}}
+if(mp4&&(!reduce||HERO_VIDEO_FORZAR)){const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.volume=0;v.loop=true;v.autoplay=true;v.playsInline=true;v.preload='auto';const PU=(typeof PROXIMO_PREVIEW_URL==='string'&&PROXIMO_PREVIEW_URL.trim())||U;['muted','autoplay','loop','playsinline','webkit-playsinline','x5-playsinline','disablepictureinpicture','disableremoteplayback'].forEach(a=>v.setAttribute(a,''));v.style.opacity=0;v.setAttribute('aria-hidden','true');v.src=PU;btn.prepend(v);
+ const tp=()=>{v.muted=true;const r=v.play();if(r&&r.catch)r.catch(e=>console.warn('[proximo-evento] play() bloqueado:',e&&e.name))};
+ v.addEventListener('playing',()=>{v.style.opacity=1});['loadeddata','canplay'].forEach(ev=>v.addEventListener(ev,tp));
+ const gs=['pointerdown','touchstart','keydown','scroll'],off=()=>gs.forEach(g=>removeEventListener(g,og,true)),og=()=>{tp();if(!v.paused)off()};gs.forEach(g=>addEventListener(g,og,{capture:true,passive:true}));v.addEventListener('playing',off);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tp()});v.addEventListener('pause',()=>{if(!document.hidden)setTimeout(tp,50)});setInterval(()=>{if(v.paused&&!document.hidden)tp()},1000);tp();[300,1000,2500].forEach(t=>setTimeout(tp,t))}
 btn.onclick=()=>{let h;if(yt)h='<iframe src="https://www.youtube.com/embed/'+yt[1]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Próximo evento"></iframe>';
 else if(vm)h='<iframe src="https://player.vimeo.com/video/'+vm[1]+'?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Próximo evento"></iframe>';
 else h='<video controls autoplay playsinline src="'+U+'"></video>';
