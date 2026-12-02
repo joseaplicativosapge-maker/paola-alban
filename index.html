@@ -34,9 +34,9 @@ img{display:block;max-width:100%}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:18px;display:flex;justify-content:center;align-items:center;gap:14px;z-index:20;pointer-events:none}
 .nav>*{pointer-events:auto}
-.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#000a;color:var(--gold);font-size:22px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px)}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#000a;color:var(--gold);font-size:22px;cursor:pointer;display:grid;place-items:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .arrow:disabled{opacity:.3;cursor:default}
-.dots{display:flex;gap:8px;background:#000a;padding:10px 14px;border-radius:99px;backdrop-filter:blur(4px)}
+.dots{display:flex;gap:8px;background:#000a;padding:10px 14px;border-radius:99px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold);background:transparent;cursor:pointer;padding:0;transition:.2s}
 .dots button[aria-current=true]{background:linear-gradient(90deg,var(--gold) var(--p,100%),#e8b23033 var(--p,100%));width:26px;border-radius:9px}
 #auto{font-size:12px;letter-spacing:-2px;padding-left:2px}
@@ -383,7 +383,7 @@ body{height:auto;overflow-x:hidden}
 .items::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
 .who-g{height:auto;grid-template-rows:auto}
 .who img{max-height:min(640px,70dvh)}
-.top.solid{background:#000d;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--rule)}
+.top.solid{background:#000d;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--rule)}
 
 /* ===== Inicio a pantalla completa ===== */
 @media (min-width:901px){
@@ -670,7 +670,7 @@ p{line-height:1.6}
 .ent .vm span{transition:background .25s,color .25s}
 .ent .vm:hover span{background:var(--gold);color:#000}
 #edlg{background:transparent;border:0;padding:0;width:min(960px,92vw);max-width:none;overflow:visible;text-align:left}
-#edlg::backdrop{background:#000000d9;backdrop-filter:blur(6px)}
+#edlg::backdrop{background:#000000d9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #edlg video,#edlg iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000;box-shadow:0 30px 80px #000a}
 #edlg .x{position:absolute;right:0;top:-48px;width:38px;height:38px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font:400 22px/1 var(--b);cursor:pointer;transition:background .2s,color .2s}
 #edlg .x:hover{background:var(--gold);color:#000}
@@ -743,6 +743,19 @@ p{line-height:1.6}
 @media (min-width:901px) and (max-width:1250px){.top nav a.mi{font-size:14px}}
 @media (min-width:901px) and (max-width:1060px){.top nav a.mi{font-size:13px}}
 @media (max-width:900px){.top nav a.mi{font-size:17px}}
+
+/* ===== Cabecera fluida (Safari/Mac y pantallas de 901 a 1500 px): que "Empieza ahora" nunca se corte ===== */
+@media (min-width:901px) and (max-width:1500px){
+ .top{padding-left:clamp(16px,2.6vw,56px);padding-right:clamp(16px,2.6vw,56px);gap:clamp(12px,1.6vw,40px)}
+ .top>a img{height:clamp(40px,3.6vw,56px)}
+ .top nav{gap:clamp(6px,.9vw,20px);min-width:0}
+ .menu{gap:0}
+ .mi,.top nav a.mi{font-size:clamp(12.5px,1.06vw,15px);padding:0 clamp(4px,.55vw,10px);gap:5px}
+ .top .tools{gap:clamp(4px,.7vw,14px)}
+ .top .tools .btn{font-size:clamp(12.5px,1.06vw,15px);padding:.75em clamp(.9em,1.2vw,1.7em)}
+ .top nav a.acc:not(.btn){font-size:clamp(12.5px,1.06vw,15px)}
+}
+@media (min-width:901px) and (max-width:1180px){.mi svg{display:none}}
 </style>
 <link rel="stylesheet" href="assets/wow.css">
 <script>/* Intro cinematográfica: una vez por sesión; a prueba de fallos */
